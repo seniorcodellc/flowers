@@ -23,7 +23,7 @@ export default function Footer() {
           <h4>{copy.contact}</h4>
           <a href={`tel:${businessContact.phoneLink}`} dir="ltr">{businessContact.phone}</a>
           {businessContact.emails.map((email) => <a href={`mailto:${email}`} key={email} dir="ltr">{email}</a>)}
-          <a href="https://maps.google.com/?q=Giza%2C+Egypt">{copy.location}</a>
+          <a href={businessContact.mapUrl}>{copy.location}</a>
           <a href={businessContact.website} target="_blank" rel="noreferrer" dir="ltr">flowersfoodeg.com</a>
         </div>
         <div className="col-lg-2">

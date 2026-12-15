@@ -88,5 +88,7 @@ export const businessContact = {
   whatsapp: 'https://wa.me/201146952998',
   emails: ['mohamedyousry@flowersfoodeg.com', 'contact@flowersfoodeg.com'],
   location: 'Giza, Egypt',
+  mapUrl: "https://www.google.com/maps/place/29%C2%B052'42.4%22N+31%C2%B014'43.6%22E/@29.8784561,31.2428627,17z/data=!3m1!4b1!4m4!3m3!8m2!3d29.8784561!4d31.2454376?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+  mapEmbedUrl: 'https://maps.google.com/maps?q=29.8784561%2C31.2454376&z=17&output=embed',
   website: 'https://www.flowersfoodeg.com',
 };

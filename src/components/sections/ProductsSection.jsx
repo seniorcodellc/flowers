@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import ArrowIcon from '../common/ArrowIcon';
 import SectionIntro from '../common/SectionIntro';
-import HomeSectionHeading from '../common/HomeSectionHeading';
 import { featuredProducts, products } from '../../data/siteData';
 import { useContentLanguage } from '../../data/LanguageContext';
 import { translations } from '../../data/translations';
@@ -35,7 +34,6 @@ export default function ProductsSection({ showCatalog = false }) {
     .filter((product) => brandFilter === 'all' || product.brand === brandFilter);
   return <section className="products-section section-pad" id="products">
     <div className="container">
-      {!showCatalog && <HomeSectionHeading title={copy.eyebrow} />}
       <div className="d-flex flex-wrap justify-content-between align-items-end gap-4 mb-5">
         <SectionIntro
           hideEyebrow={!showCatalog}

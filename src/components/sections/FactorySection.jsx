@@ -1,6 +1,5 @@
 import Button from '../common/Button';
 import SectionIntro from '../common/SectionIntro';
-import HomeSectionHeading from '../common/HomeSectionHeading';
 import { useContentLanguage } from '../../data/LanguageContext';
 import { translations } from '../../data/translations';
 
@@ -9,7 +8,6 @@ export default function FactorySection() {
   const copy = translations[language].home.factory;
   return <section className="factory-section section-pad">
     <div className="container">
-      <HomeSectionHeading title={copy.eyebrow} />
       <div className="factory-layout">
         <div className="factory-copy" dir={language === 'ar' ? 'rtl' : 'ltr'}>
           <SectionIntro

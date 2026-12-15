@@ -1,31 +1,29 @@
-import SectionIntro from '../common/SectionIntro';
-import HomeSectionHeading from '../common/HomeSectionHeading';
+import AnimatedStat from '../common/AnimatedStat';
 import { useContentLanguage } from '../../data/LanguageContext';
 import { translations } from '../../data/translations';
 
 export default function AboutSection() {
   const language = useContentLanguage();
   const copy = translations[language].home.story;
+  const values = translations[language].home.values.cards.slice(0, 5).map((card) => card.title);
   return <section className="about-section section-pad" id="about">
     <div className="container">
-      <HomeSectionHeading title={copy.eyebrow} />
-      <div className="about-story-grid">
-        <div className="about-story-copy" dir={language === 'ar' ? 'rtl' : 'ltr'}>
-          <SectionIntro
-            hideEyebrow
-            title={<>{copy.titleFirst}<br /><span>{copy.titleSecond}</span></>}
-          />
-          <p className="large-copy">{copy.description}</p>
-          <p className="about-story-goal">{copy.goal}</p>
-        </div>
-        <div className="about-story-images">
-          <img src="/assets/about/packaging-line.jpeg" alt={copy.factoryAlt} />
-          <img src="/assets/about/about-field.jpeg" alt={copy.fieldAlt} />
-        </div>
+      <div className="about-page-overview" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+        <h2 className="about-page-title">{copy.titleFirst} {copy.titleSecond}</h2>
+        <p className="about-page-description">{copy.description}</p>
+        <span className="about-page-rule" aria-hidden="true" />
       </div>
-      <div className="about-stat-grid">
-        {copy.stats.map((stat) => <div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}
+      <div className="about-page-stat-grid">
+        {copy.stats.map((stat, index) => <AnimatedStat
+          key={stat.label}
+          className="about-page-stat"
+          animate={index > 0}
+          {...stat}
+        />)}
       </div>
+      <ul className="about-page-values-strip" aria-label={language === 'ar' ? 'قيمنا' : 'Our values'}>
+        {values.map((value) => <li key={value}>{value}</li>)}
+      </ul>
     </div>
   </section>;
 }
