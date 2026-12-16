@@ -1,15 +1,20 @@
 import PageHero from '../components/common/PageHero';
 import CertificatesSection from '../components/sections/CertificatesSection';
+import { useContentLanguage } from '../data/LanguageContext';
+import { translations } from '../data/translations';
 
 export default function CertificatesPage() {
-  return <>
+  const language = useContentLanguage();
+  const copy = translations[language].certificatesPage;
+
+  return <div className="certificates-page" dir={language === 'ar' ? 'rtl' : 'ltr'} lang={language}>
     <PageHero
       index="04"
-      eyebrow="الجودة والامتثال"
-      title={<>سلامة وجودة<br /><span>في كل خطوة.</span></>}
+      eyebrow={copy.heroEyebrow}
+      title={<>{copy.heroTitleFirst}<br /><span>{copy.heroTitleSecond}</span></>}
       image="/assets/certificates/packaging-line.jpeg"
-      imageAlt="خط تعبئة في منشأة فلاورز للصناعات الغذائية"
+      imageAlt={copy.heroImageAlt}
     />
     <CertificatesSection />
-  </>;
+  </div>;
 }

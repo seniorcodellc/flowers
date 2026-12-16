@@ -20,7 +20,8 @@ const routes = {
 
 function App() {
   const Page = routes[window.location.pathname] || HomePage;
-  return <SiteLayout><Page /></SiteLayout>;
+  const isAboutPage = window.location.pathname === '/about';
+  return <SiteLayout showFooter={!isAboutPage} showFloatingWhatsapp={!isAboutPage}><Page /></SiteLayout>;
 }
 
 createRoot(document.getElementById('root')).render(<App />);

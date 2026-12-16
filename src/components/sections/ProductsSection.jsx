@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import ArrowIcon from '../common/ArrowIcon';
+import AnimatedImage from '../common/AnimatedImage';
 import SectionIntro from '../common/SectionIntro';
 import { featuredProducts, products } from '../../data/siteData';
 import { useContentLanguage } from '../../data/LanguageContext';
@@ -14,7 +15,12 @@ function ProductCard({ product, index, language, orderLabel, cardLabel }) {
   return <article className={`product-card product-${product.tone}`}>
     <div className="product-number">{String(index + 1).padStart(2, '0')}</div>
     <span className="product-brand">{brandName}</span>
-    <img src={product.image} alt={`${name} - ${brandName}`} loading="lazy" />
+    <AnimatedImage
+      frameClassName="product-card-image-frame"
+      imageClassName="product-card-image"
+      src={product.image}
+      alt={`${name} - ${brandName}`}
+    />
     <div className="product-info">
       <p>{cardLabel} · {pack}</p>
       <h3>{name}</h3>

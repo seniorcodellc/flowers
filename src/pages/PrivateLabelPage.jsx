@@ -1,59 +1,47 @@
+import AnimatedImage from '../components/common/AnimatedImage';
 import PageHero from '../components/common/PageHero';
 import SectionIntro from '../components/common/SectionIntro';
 import Button from '../components/common/Button';
 import QuoteForm from '../components/sections/QuoteForm';
+import { useContentLanguage } from '../data/LanguageContext';
+import { translations } from '../data/translations';
 
-const processSteps = [
-  { title: 'تطوير الخلطة', description: 'نختار أو نطور وصفة الشاي والأعشاب المناسبة لعلامتك.' },
-  { title: 'تصميم العبوة', description: 'نجهز العلب والأظرف والبطاقات بهوية علامتك التجارية.' },
-  { title: 'التصنيع والتعبئة', description: 'إنتاج عالي الجودة مع مراقبة دقيقة لكل مرحلة.' },
-  { title: 'جاهز للسوق', description: 'منتجات نهائية مستعدة للتوزيع والتصدير.' },
-];
-
-const bagFormats = [
-  {
-    title: 'كيس شاي أحادي الحجرة',
-    detail: '١٫٥ أو ٢ جم',
-    image: '/assets/private-label/tea-bag-sealed.webp',
-    alt: 'أكياس شاي أحادية الحجرة مغلّفة بأظرف',
-    description: 'كيس شاي مغلق حراريًا مع خيط وبطاقة، خيار عملي دون تدبيس.',
-  },
-  {
-    title: 'كيس شاي مزدوج ومدبّس',
-    detail: '١٫٥–٣ جم',
-    image: '/assets/private-label/tea-bag-stapled.webp',
-    alt: 'كيس شاي مزدوج الحجرة مع خيط وبطاقة',
-    description: 'تصميم مزدوج الحجرة يساعد الماء على الدوران حول المكونات أثناء التحضير.',
-  },
-  {
-    title: 'كيس شاي مزدوج ومعقود',
-    detail: '١٫٥–٣ جم',
-    image: '/assets/private-label/tea-bag-knotted.webp',
-    alt: 'كيس شاي مزدوج الحجرة معقود دون تدبيس',
-    description: 'تقنية ربط دون تدبيس، مع إمكانية إضافة أظرف مطبوعة وبطاقات مخصصة.',
-  },
+const bagImages = [
+  '/assets/private-label/tea-bag-sealed.webp',
+  '/assets/private-label/tea-bag-stapled.webp',
+  '/assets/private-label/tea-bag-knotted.webp',
 ];
 
 export default function PrivateLabelPage() {
-  return <>
+  const language = useContentLanguage();
+  const copy = translations[language].privateLabelPage;
+
+  return <div className="private-label-page" dir={language === 'ar' ? 'rtl' : 'ltr'} lang={language}>
     <PageHero
       index="02"
-      eyebrow="تصنيع العلامة الخاصة"
-      title={<>علامتك التجارية،<br /><span>خبرتنا في التصنيع.</span></>}
+      eyebrow={copy.heroEyebrow}
+      title={<>{copy.heroTitleFirst}<br /><span>{copy.heroTitleSecond}</span></>}
+      description={copy.heroDescription}
       image="/assets/private-label/tea-bag-knotted.webp"
-      imageAlt="كيس شاي مخصص لتصنيع العلامات الخاصة"
+      imageAlt={copy.heroImageAlt}
     />
+
     <section className="section-pad private-page-content">
       <div className="container">
         <div className="row align-items-end g-5">
-          <div className="col-lg-5"><SectionIntro eyebrow="حل متكامل" title={<>من الفكرة<br /><span>إلى الرف.</span></>} /></div>
+          <div className="col-lg-5">
+            <SectionIntro
+              eyebrow={copy.overviewEyebrow}
+              title={<>{copy.overviewTitleFirst}<br /><span>{copy.overviewTitleSecond}</span></>}
+            />
+          </div>
           <div className="col-lg-5 offset-lg-1">
-            <p className="large-copy">نحوّل أفكار الشاي والأعشاب إلى منتجات جاهزة للسوق. نعمل معك من تطوير الخلطة واختيار شكل كيس الشاي إلى تصميم العبوة والتصنيع والتعبئة.</p>
-            <Button href="/contact#quote" variant="green">اطلب عرض سعر</Button>
+            <p className="large-copy">{copy.overviewDescription}</p>
+            <Button href="/contact#quote" variant="green">{copy.quoteButton}</Button>
           </div>
         </div>
         <div className="private-process-grid">
-          {processSteps.map((step, index) => <article key={step.title}>
+          {copy.processSteps.map((step, index) => <article key={step.title}>
             <span>0{index + 1}</span>
             <h3>{step.title}</h3>
             <p>{step.description}</p>
@@ -61,34 +49,77 @@ export default function PrivateLabelPage() {
         </div>
       </div>
     </section>
+
     <section className="section-pad tea-formats-section">
       <div className="container">
         <SectionIntro
-          eyebrow="أشكال أكياس الشاي"
-          title={<>التنسيق المناسب<br /><span>لمنتجك.</span></>}
-          copy="اختَر شكل الكيس ووزن التعبئة وخيارات التغليف التي تناسب خلطتك وسوقك."
+          eyebrow={copy.formatsEyebrow}
+          title={<>{copy.formatsTitleFirst}<br /><span>{copy.formatsTitleSecond}</span></>}
+          copy={copy.formatsDescription}
         />
-        <div className="tea-formats-grid">
-          {bagFormats.map((format) => <article className="tea-format-card" key={format.title}>
-            <img src={format.image} alt={format.alt} loading="lazy" />
-            <div>
-              <span>{format.detail}</span>
+        <div className="private-format-list">
+          {copy.bagFormats.map((format, index) => <article className="private-format" key={format.title}>
+            <div className="private-format-image">
+              <AnimatedImage
+                frameClassName="private-format-image-frame"
+                imageClassName="private-format-product-image"
+                src={bagImages[index]}
+                alt={format.alt}
+              />
+              <span>0{index + 1}</span>
+            </div>
+            <div className="private-format-copy">
+              <p className="eyebrow text-green">{format.detail}</p>
               <h3>{format.title}</h3>
-              <p>{format.description}</p>
+              <p className="private-format-description">{format.description}</p>
+              <div className="private-format-details">
+                <div>
+                  <h4>{copy.specificationsTitle}</h4>
+                  <ul>{format.specifications.map((item) => <li key={item}>{item}</li>)}</ul>
+                </div>
+                <div>
+                  <h4>{copy.customizationTitle}</h4>
+                  <ul>{format.customization.map((item) => <li key={item}>{item}</li>)}</ul>
+                </div>
+              </div>
             </div>
           </article>)}
         </div>
-        <div className="packaging-options">
-          <p className="eyebrow text-green">خيارات التغليف</p>
-          <ul>
-            <li>علب بيع بالتجزئة مخصصة</li>
-            <li>أظرف مطبوعة</li>
-            <li>بطاقات أكياس الشاي</li>
-            <li>كراتين شحن بمواصفات علامتك</li>
-          </ul>
+      </div>
+    </section>
+
+    <section className="private-packaging-section section-pad">
+      <div className="container">
+        <div className="private-packaging-grid">
+          <div className="private-packaging-copy">
+            <SectionIntro
+              eyebrow={copy.packagingEyebrow}
+              title={<>{copy.packagingTitleFirst}<br /><span>{copy.packagingTitleSecond}</span></>}
+              copy={copy.packagingDescription}
+            />
+            <ul className="private-packaging-options">
+              {copy.packagingOptions.map((option, index) => <li key={option}>
+                <span>0{index + 1}</span>{option}
+              </li>)}
+            </ul>
+          </div>
+          <AnimatedImage
+            frameClassName="private-packaging-image-frame"
+            imageClassName="private-packaging-image"
+            src="/assets/labels/Custom packaging.jpeg"
+            alt={copy.packagingImageAlt}
+          />
+        </div>
+        <div className="private-label-cta">
+          <div>
+            <p className="eyebrow text-green">{copy.ctaEyebrow}</p>
+            <h2>{copy.ctaTitleFirst}<br /><span>{copy.ctaTitleSecond}</span></h2>
+          </div>
+          <Button href="/contact#quote" variant="green">{copy.ctaButton}</Button>
         </div>
       </div>
     </section>
+
     <QuoteForm />
-  </>;
+  </div>;
 }

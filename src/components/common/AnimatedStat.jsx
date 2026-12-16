@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-export default function AnimatedStat({ value, suffix = '', label, className = 'about-page-stat', animate = true }) {
+export default function AnimatedStat({ value, suffix = '', label, className = 'about-page-stat', animate = true, useGrouping = false }) {
   const [count, setCount] = useState(animate ? 0 : value);
   const statRef = useRef(null);
 
@@ -47,7 +47,7 @@ export default function AnimatedStat({ value, suffix = '', label, className = 'a
   }, [animate, value]);
 
   return <article className={className} ref={statRef}>
-    <strong dir="ltr">{count}{suffix}</strong>
+    <strong dir="ltr">{useGrouping ? count.toLocaleString('en-US') : count}{suffix}</strong>
     <span>{label}</span>
   </article>;
 }

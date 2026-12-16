@@ -6,9 +6,12 @@ import BrandsSection from '../components/sections/BrandsSection';
 import CertificatesSection from '../components/sections/CertificatesSection';
 import QuoteForm from '../components/sections/QuoteForm';
 import ContactSection from '../components/sections/ContactSection';
+import { useContentLanguage } from '../data/LanguageContext';
 
 export default function HomePage() {
-  return <div className="home-page">
+  const language = useContentLanguage();
+
+  return <div className="home-page" dir={language === 'ar' ? 'rtl' : 'ltr'} lang={language}>
     <Hero />
     <AboutSection />
     <CommitmentSection />

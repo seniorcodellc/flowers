@@ -1,17 +1,22 @@
 import PageHero from '../components/common/PageHero';
 import ContactSection from '../components/sections/ContactSection';
 import QuoteForm from '../components/sections/QuoteForm';
+import { useContentLanguage } from '../data/LanguageContext';
+import { translations } from '../data/translations';
 
 export default function ContactPage() {
-  return <>
+  const language = useContentLanguage();
+  const copy = translations[language].contactPage;
+
+  return <div className="contact-page" dir={language === 'ar' ? 'rtl' : 'ltr'} lang={language}>
     <PageHero
       index="05"
-      eyebrow="اتصل بنا"
-      title={<>فرص جديدة،<br /><span>وشراكات ناجحة.</span></>}
+      eyebrow={copy.heroEyebrow}
+      title={<>{copy.heroTitleFirst}<br /><span>{copy.heroTitleSecond}</span></>}
       image="/assets/home/hero-tea.jpeg"
-      imageAlt="شاي وأعشاب طبيعية من فلاورز"
+      imageAlt={copy.heroImageAlt}
     />
     <ContactSection />
     <QuoteForm />
-  </>;
+  </div>;
 }
