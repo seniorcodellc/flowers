@@ -15,7 +15,7 @@ export default function ProductsPage() {
       eyebrow={copy.heroEyebrow}
       title={<>{copy.heroTitleFirst}<br /><span>{copy.heroTitleSecond}</span></>}
       description={copy.heroDescription}
-      image="/assets/products/export.png"
+      image="/assets/products/export.webp"
       imageAlt={copy.heroImageAlt}
     />
     <ProductsSection showCatalog />

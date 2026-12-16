@@ -7,7 +7,7 @@ export default function PageHero({ index, eyebrow, title, description, image, im
         {description && <p className="page-hero-description">{description}</p>}
       </div>
     </div>
-    {image && <img src={image} alt={imageAlt || ''} />}
+    {image && <img src={image} alt={imageAlt || ''} loading="eager" decoding="async" fetchPriority="high" />}
     <div className="page-hero-overlay" />
   </section>;
 }
