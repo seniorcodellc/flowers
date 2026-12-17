@@ -21,6 +21,14 @@ export default function ContactSection({ showMapOnly = false }) {
       loading="lazy"
       referrerPolicy="no-referrer-when-downgrade"
     />
+    <div className="contact-map-card" dir="ltr">
+      <strong>Flowers Food Industries</strong>
+      <span>{copy.map}</span>
+      <a href={mapLink} target="_blank" rel="noreferrer">
+        <span aria-hidden="true">{copy.openMapsShort}</span>
+        <span className="contact-map-card-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
   </div>;
 
   return <section className="contact-section section-pad" id="contact">

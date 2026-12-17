@@ -29,14 +29,19 @@ function ProductCard({ product, index, language, orderLabel, cardLabel }) {
   </article>;
 }
 
-export default function ProductsSection({ showCatalog = false }) {
+export default function ProductsSection({ showCatalog = false, productLimit = null }) {
   const [brandFilter, setBrandFilter] = useState(() => {
     const requestedBrand = new URLSearchParams(window.location.search).get('brand');
     return requestedBrand === 'Kenzy' || requestedBrand === 'Mardin' ? requestedBrand : 'all';
   });
   const language = useContentLanguage();
   const copy = translations[language].home.products;
-  const visibleProducts = (showCatalog ? products : featuredProducts)
+  const productList = showCatalog
+    ? products
+    : productLimit
+      ? products.slice(0, productLimit)
+      : featuredProducts;
+  const visibleProducts = productList
     .filter((product) => brandFilter === 'all' || product.brand === brandFilter);
   return <section className="products-section section-pad" id="products">
     <div className="container">
@@ -46,7 +51,7 @@ export default function ProductsSection({ showCatalog = false }) {
           title={<>{copy.titleFirst} <span>{copy.titleSecond}</span></>}
           copy={copy.description}
         />
-        <a className="text-link" href="/products">{copy.all} <ArrowIcon /></a>
+        <a className="text-link" href="/products">{showCatalog ? copy.all : copy.seeAll} <ArrowIcon /></a>
       </div>
       {showCatalog && <div className="product-filters" role="group" aria-label={copy.filtersLabel}>
         {copy.filters.map((filter) => <button

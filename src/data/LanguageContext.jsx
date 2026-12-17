@@ -4,7 +4,7 @@ const LanguageContext = createContext(null);
 
 export function LanguageProvider({ children }) {
   const [language, setLanguage] = useState(() => (
-    localStorage.getItem('elithad-language') === 'en' ? 'en' : 'ar'
+    localStorage.getItem('elithad-language') === 'ar' ? 'ar' : 'en'
   ));
 
   useEffect(() => {
