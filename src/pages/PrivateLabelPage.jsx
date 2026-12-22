@@ -12,6 +12,14 @@ const bagImages = [
   '/assets/private-label/hd/tea-bag-knotted-1024.webp',
 ];
 
+// Process steps: blend → bag format → packaging → manufacturing (3:2 HD crops).
+const stepImages = [
+  '/assets/private-label/hd/step-blend.webp',
+  '/assets/private-label/hd/step-format.webp',
+  '/assets/private-label/hd/step-packaging.webp',
+  '/assets/private-label/hd/step-manufacturing.webp',
+];
+
 const pad = (index) => String(index + 1).padStart(2, '0');
 
 export default function PrivateLabelPage() {
@@ -20,23 +28,16 @@ export default function PrivateLabelPage() {
 
   return <div className="aes-page private-label-aes" dir={language === 'ar' ? 'rtl' : 'ltr'} lang={language}>
     <AesPageHero
-      variant="statement"
+      variant="full"
+      image="/assets/private-label/hd/hero-manufacturing-2560.webp"
+      imageAlt={copy.heroImageAlt}
       label={copy.heroEyebrow}
       title={<>{copy.heroTitleFirst} <span>{copy.heroTitleSecond}</span></>}
       description={copy.heroDescription}
-      aside={<div className="aes-media aes-media--landscape aes-pl-hero-media">
-        <img
-          className="aes-media-image"
-          src="/assets/private-label/hd/complete-manufacturing-1536.webp"
-          width="1536"
-          height="1024"
-          alt={copy.heroImageAlt}
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-          draggable="false"
-        />
-      </div>}
+      actions={<>
+        <a className="aes-btn aes-btn--solid" href="#quote">{copy.quoteButton}<ArrowIcon /></a>
+        <a className="aes-btn aes-btn--outline" href="#formats">{copy.formatsCta}</a>
+      </>}
     />
 
     {/* Overview + four-step process */}
@@ -52,16 +53,24 @@ export default function PrivateLabelPage() {
         </div>
         <ol className="aes-step-grid">
           {copy.processSteps.map((step, index) => <li key={step.title}>
-            <span className="aes-label aes-label--accent">{pad(index)}</span>
-            <h3 className="aes-h3">{step.title}</h3>
-            <p className="aes-body">{step.description}</p>
+            <AnimatedImage
+              frameClassName="aes-media aes-media--step"
+              imageClassName="aes-media-image"
+              src={stepImages[index]}
+              alt=""
+            />
+            <div className="aes-step-body">
+              <span className="aes-label aes-label--accent">{pad(index)}</span>
+              <h3 className="aes-h3">{step.title}</h3>
+              <p className="aes-body">{step.description}</p>
+            </div>
           </li>)}
         </ol>
       </div>
     </section>
 
     {/* Tea bag formats: alternating image / spec rows */}
-    <section className="aes-section">
+    <section className="aes-section" id="formats">
       <div className="aes-container">
         <p className="aes-label aes-label--accent">{copy.formatsEyebrow}</p>
         <div className="aes-split aes-split--7-5 aes-split--top">

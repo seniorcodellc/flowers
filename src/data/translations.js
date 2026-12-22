@@ -95,6 +95,7 @@ export const translations = {
         { title: 'التغليف المخصص', description: 'نجهز العلب والأظرف والبطاقات بهوية علامتك التجارية.' },
         { title: 'التصنيع والتعبئة', description: 'إنتاج متكامل مع مراقبة دقيقة للجودة في كل مرحلة.' },
       ],
+      formatsCta: 'اطّلع على أشكال الأكياس',
       formatsEyebrow: 'أشكال أكياس الشاي',
       formatsTitleFirst: 'التفاصيل المناسبة',
       formatsTitleSecond: 'لعلامتك.',
@@ -145,6 +146,7 @@ export const translations = {
       heroDescription: 'اكتشف تشكيلة كينزي وماردين من الشاي والمنقوعات العشبية، إلى جانب مجموعة الأعشاب والخلطات النباتية.',
       heroImageAlt: 'منتجات الشاي والأعشاب من فلاورز للأسواق العالمية',
       catalogLabel: 'التشكيلة',
+      exploreCta: 'استكشف التشكيلة',
     },
     certificatesPage: {
       heroEyebrow: 'الجودة والامتثال',
@@ -414,6 +416,7 @@ export const translations = {
         { title: 'Custom Packaging', description: 'We prepare boxes, envelopes, and tags with your brand identity.' },
         { title: 'Manufacturing & Packing', description: 'End-to-end production with careful quality checks at every stage.' },
       ],
+      formatsCta: 'View tea-bag formats',
       formatsEyebrow: 'Tea-Bag Formats',
       formatsTitleFirst: 'The right details',
       formatsTitleSecond: 'for your brand.',
@@ -464,6 +467,7 @@ export const translations = {
       heroDescription: 'Discover Kenzy and Mardin teas and herbal infusions, alongside a range of single herbs and botanical blends.',
       heroImageAlt: 'Flowers tea and herbal products for global markets',
       catalogLabel: 'The collection',
+      exploreCta: 'Explore the collection',
     },
     certificatesPage: {
       heroEyebrow: 'Quality & Compliance',
