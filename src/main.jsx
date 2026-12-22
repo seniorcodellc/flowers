@@ -20,8 +20,10 @@ const routes = {
 
 function App() {
   const Page = routes[window.location.pathname] || HomePage;
-  const isAboutPage = window.location.pathname === '/about';
-  return <SiteLayout showFooter={!isAboutPage} showFloatingWhatsapp={!isAboutPage}><Page /></SiteLayout>;
+  const isAboutPage = Page === AboutPage;
+  // Pages already moved to the AES layout (header, footer, background).
+  const usesAesChrome = [HomePage, AboutPage, PrivateLabelPage, ProductsPage, CertificatesPage, ContactPage].includes(Page);
+  return <SiteLayout showFloatingWhatsapp={!isAboutPage} chrome={usesAesChrome ? 'aes' : 'default'}><Page /></SiteLayout>;
 }
 
 createRoot(document.getElementById('root')).render(<App />);

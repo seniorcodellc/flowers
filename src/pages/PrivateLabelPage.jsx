@@ -1,84 +1,95 @@
 import AnimatedImage from '../components/common/AnimatedImage';
-import PageHero from '../components/common/PageHero';
-import SectionIntro from '../components/common/SectionIntro';
-import Button from '../components/common/Button';
+import AesPageHero from '../components/common/AesPageHero';
+import ArrowIcon from '../components/common/ArrowIcon';
 import QuoteForm from '../components/sections/QuoteForm';
 import { useContentLanguage } from '../data/LanguageContext';
 import { translations } from '../data/translations';
 
+// Full-resolution sources only — every image is shown at or below its natural size.
 const bagImages = [
-  '/assets/private-label/tea-bag-sealed.webp',
-  '/assets/private-label/tea-bag-stapled.webp',
-  '/assets/private-label/tea-bag-knotted.webp',
+  '/assets/private-label/hd/tea-bag-sealed-1024.webp',
+  '/assets/private-label/hd/tea-bag-stapled-1024.webp',
+  '/assets/private-label/hd/tea-bag-knotted-1024.webp',
 ];
+
+const pad = (index) => String(index + 1).padStart(2, '0');
 
 export default function PrivateLabelPage() {
   const language = useContentLanguage();
   const copy = translations[language].privateLabelPage;
 
-  return <div className="private-label-page" dir={language === 'ar' ? 'rtl' : 'ltr'} lang={language}>
-    <PageHero
-      index="02"
-      eyebrow={copy.heroEyebrow}
-      title={<>{copy.heroTitleFirst}<br /><span>{copy.heroTitleSecond}</span></>}
+  return <div className="aes-page private-label-aes" dir={language === 'ar' ? 'rtl' : 'ltr'} lang={language}>
+    <AesPageHero
+      variant="statement"
+      label={copy.heroEyebrow}
+      title={<>{copy.heroTitleFirst} <span>{copy.heroTitleSecond}</span></>}
       description={copy.heroDescription}
-      image="/assets/private-label/tea-bag-knotted.webp"
-      imageAlt={copy.heroImageAlt}
+      aside={<div className="aes-media aes-media--landscape aes-pl-hero-media">
+        <img
+          className="aes-media-image"
+          src="/assets/private-label/hd/complete-manufacturing-1536.webp"
+          width="1536"
+          height="1024"
+          alt={copy.heroImageAlt}
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          draggable="false"
+        />
+      </div>}
     />
 
-    <section className="section-pad private-page-content">
-      <div className="container">
-        <div className="row align-items-end g-5">
-          <div className="col-lg-5">
-            <SectionIntro
-              eyebrow={copy.overviewEyebrow}
-              title={<>{copy.overviewTitleFirst}<br /><span>{copy.overviewTitleSecond}</span></>}
-            />
-          </div>
-          <div className="col-lg-5 offset-lg-1">
-            <p className="large-copy">{copy.overviewDescription}</p>
-            <Button href="/contact#quote" variant="green">{copy.quoteButton}</Button>
+    {/* Overview + four-step process */}
+    <section className="aes-section">
+      <div className="aes-container">
+        <p className="aes-label aes-label--accent">{copy.overviewEyebrow}</p>
+        <div className="aes-split aes-split--7-5 aes-split--top">
+          <h2 className="aes-h2">{copy.overviewTitleFirst} <span>{copy.overviewTitleSecond}</span></h2>
+          <div className="aes-stack">
+            <p className="aes-body">{copy.overviewDescription}</p>
+            <div><a className="aes-btn aes-btn--solid" href="/contact#quote">{copy.quoteButton}<ArrowIcon /></a></div>
           </div>
         </div>
-        <div className="private-process-grid">
-          {copy.processSteps.map((step, index) => <article key={step.title}>
-            <span>0{index + 1}</span>
-            <h3>{step.title}</h3>
-            <p>{step.description}</p>
-          </article>)}
-        </div>
+        <ol className="aes-step-grid">
+          {copy.processSteps.map((step, index) => <li key={step.title}>
+            <span className="aes-label aes-label--accent">{pad(index)}</span>
+            <h3 className="aes-h3">{step.title}</h3>
+            <p className="aes-body">{step.description}</p>
+          </li>)}
+        </ol>
       </div>
     </section>
 
-    <section className="section-pad tea-formats-section">
-      <div className="container">
-        <SectionIntro
-          eyebrow={copy.formatsEyebrow}
-          title={<>{copy.formatsTitleFirst}<br /><span>{copy.formatsTitleSecond}</span></>}
-          copy={copy.formatsDescription}
-        />
-        <div className="private-format-list">
-          {copy.bagFormats.map((format, index) => <article className="private-format" key={format.title}>
-            <div className="private-format-image">
+    {/* Tea bag formats: alternating image / spec rows */}
+    <section className="aes-section">
+      <div className="aes-container">
+        <p className="aes-label aes-label--accent">{copy.formatsEyebrow}</p>
+        <div className="aes-split aes-split--7-5 aes-split--top">
+          <h2 className="aes-h2">{copy.formatsTitleFirst} <span>{copy.formatsTitleSecond}</span></h2>
+          <p className="aes-body">{copy.formatsDescription}</p>
+        </div>
+        <div className="aes-format-list">
+          {copy.bagFormats.map((format, index) => <article className={`aes-format${index % 2 ? ' is-flipped' : ''}`} key={format.title}>
+            <div className="aes-format-media">
               <AnimatedImage
-                frameClassName="private-format-image-frame"
-                imageClassName="private-format-product-image"
+                frameClassName="aes-media aes-media--square"
+                imageClassName="aes-media-image"
                 src={bagImages[index]}
                 alt={format.alt}
               />
-              <span>0{index + 1}</span>
+              <span className="aes-format-index" aria-hidden="true">{pad(index)}</span>
             </div>
-            <div className="private-format-copy">
-              <p className="eyebrow text-green">{format.detail}</p>
-              <h3>{format.title}</h3>
-              <p className="private-format-description">{format.description}</p>
-              <div className="private-format-details">
+            <div className="aes-stack">
+              <p className="aes-label aes-label--accent">{format.detail}</p>
+              <h3 className="aes-h2 aes-format-title">{format.title}</h3>
+              <p className="aes-body">{format.description}</p>
+              <div className="aes-format-specs">
                 <div>
-                  <h4>{copy.specificationsTitle}</h4>
+                  <h4 className="aes-label">{copy.specificationsTitle}</h4>
                   <ul>{format.specifications.map((item) => <li key={item}>{item}</li>)}</ul>
                 </div>
                 <div>
-                  <h4>{copy.customizationTitle}</h4>
+                  <h4 className="aes-label">{copy.customizationTitle}</h4>
                   <ul>{format.customization.map((item) => <li key={item}>{item}</li>)}</ul>
                 </div>
               </div>
@@ -88,38 +99,30 @@ export default function PrivateLabelPage() {
       </div>
     </section>
 
-    <section className="private-packaging-section section-pad">
-      <div className="container">
-        <div className="private-packaging-grid">
-          <div className="private-packaging-copy">
-            <SectionIntro
-              eyebrow={copy.packagingEyebrow}
-              title={<>{copy.packagingTitleFirst}<br /><span>{copy.packagingTitleSecond}</span></>}
-              copy={copy.packagingDescription}
-            />
-            <ul className="private-packaging-options">
+    {/* Packaging: the one raised panel */}
+    <section className="aes-section aes-section--raised">
+      <div className="aes-container">
+        <p className="aes-label aes-label--accent">{copy.packagingEyebrow}</p>
+        <div className="aes-split aes-split--5-7">
+          <div className="aes-stack">
+            <h2 className="aes-h2">{copy.packagingTitleFirst} <span>{copy.packagingTitleSecond}</span></h2>
+            <p className="aes-body">{copy.packagingDescription}</p>
+            <ol className="aes-option-list">
               {copy.packagingOptions.map((option, index) => <li key={option}>
-                <span>0{index + 1}</span>{option}
+                <span className="aes-label aes-label--accent">{pad(index)}</span>{option}
               </li>)}
-            </ul>
+            </ol>
           </div>
           <AnimatedImage
-            frameClassName="private-packaging-image-frame"
-            imageClassName="private-packaging-image"
-            src="/assets/labels/Custom packaging.jpeg"
+            frameClassName="aes-media aes-media--landscape"
+            imageClassName="aes-media-image"
+            src="/assets/private-label/hd/custom-packaging-1536.webp"
             alt={copy.packagingImageAlt}
           />
-        </div>
-        <div className="private-label-cta">
-          <div>
-            <p className="eyebrow text-green">{copy.ctaEyebrow}</p>
-            <h2>{copy.ctaTitleFirst}<br /><span>{copy.ctaTitleSecond}</span></h2>
-          </div>
-          <Button href="/contact#quote" variant="green">{copy.ctaButton}</Button>
         </div>
       </div>
     </section>
 
-    <QuoteForm />
+    <QuoteForm variant="aes" />
   </div>;
 }

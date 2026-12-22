@@ -6,13 +6,12 @@ import ProductsSection from '../components/sections/ProductsSection';
 import BrandsSection from '../components/sections/BrandsSection';
 import CertificatesSection from '../components/sections/CertificatesSection';
 import QuoteForm from '../components/sections/QuoteForm';
-import ContactSection from '../components/sections/ContactSection';
 import { useContentLanguage } from '../data/LanguageContext';
 
 export default function HomePage() {
   const language = useContentLanguage();
 
-  return <div className="home-page" dir={language === 'ar' ? 'rtl' : 'ltr'} lang={language}>
+  return <div className="home-page aes-home" dir={language === 'ar' ? 'rtl' : 'ltr'} lang={language}>
     <Hero />
     <AboutSection />
     <CommitmentSection />
@@ -20,7 +19,6 @@ export default function HomePage() {
     <PrivateLabelSolutionsSection />
     <ProductsSection productLimit={12} />
     <CertificatesSection />
-    <QuoteForm />
-    <ContactSection showMapOnly />
+    <QuoteForm variant="aes" />
   </div>;
 }

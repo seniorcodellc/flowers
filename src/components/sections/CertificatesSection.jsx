@@ -9,8 +9,48 @@ const certificateImages = {
   FDA: '/assets/certificates/fda.png',
 };
 
-export default function CertificatesSection() {
+// 4x transparent rebuilds of the logos — crisp on high-density screens.
+const certificateLogos = {
+  NFSA: { src: '/assets/certificates/hd/nfsa.webp', width: 369, height: 305 },
+  ISO9001: { src: '/assets/certificates/hd/iso9001.webp', width: 246, height: 286 },
+  ISO22000: { src: '/assets/certificates/hd/iso22000.webp', width: 250, height: 286 },
+  HALAL: { src: '/assets/certificates/hd/halal.webp', width: 261, height: 273 },
+  FDA: { src: '/assets/certificates/hd/fda.webp', width: 365, height: 148 },
+};
+
+function AesCertificates({ language }) {
+  const copy = translations[language].home.certificates;
+  const pageCopy = translations[language].certificatesPage;
+  return <section className="aes-section aes-section--flush" id="certificates">
+    <div className="aes-container">
+      <p className="aes-label aes-label--accent">{pageCopy.listLabel}</p>
+      <div className="aes-split aes-split--7-5 aes-split--top">
+        <h2 className="aes-h2">{copy.title}</h2>
+        <p className="aes-body">{pageCopy.intro}</p>
+      </div>
+      <ul className="aes-cert-grid">
+        {copy.items.map((item, index) => {
+          const logo = certificateLogos[item.mark.replace(/\s/g, '')];
+          return <li className="aes-cert" key={item.mark}>
+            <div className="aes-cert-top">
+              <span className="aes-label aes-label--accent">{String(index + 1).padStart(2, '0')}</span>
+            </div>
+            <div className="aes-cert-logo">
+              <img src={logo.src} width={logo.width} height={logo.height} alt={item.heading} loading="lazy" decoding="async" />
+            </div>
+            <p className="aes-label aes-label--accent">{item.heading}</p>
+            <h3 className="aes-h3">{item.title}</h3>
+            <p className="aes-body">{item.description}</p>
+          </li>;
+        })}
+      </ul>
+    </div>
+  </section>;
+}
+
+export default function CertificatesSection({ variant = 'default' }) {
   const language = useContentLanguage();
+  if (variant === 'aes') return <AesCertificates language={language} />;
   const copy = translations[language].home.certificates;
   return <section className="certificates-section section-pad" id="certificates">
     <div className="container">

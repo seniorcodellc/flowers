@@ -70,17 +70,17 @@ function ImageLoadingState() {
   return null;
 }
 
-function SiteFrame({ children, showFooter, showFloatingWhatsapp }) {
+function SiteFrame({ children, showFooter, showFloatingWhatsapp, chrome }) {
   return <>
     <ImageLoadingState />
-    <Header />
-    <main className="route-transition">{children}</main>
-    {showFooter && <Footer />}
+    <Header variant={chrome} />
+    <main className={`route-transition${chrome === 'aes' ? ' aes-main' : ''}`}>{children}</main>
+    {showFooter && <Footer variant={chrome} />}
     {showFloatingWhatsapp && <a className="floating-whatsapp" href={businessContact.whatsapp} aria-label="WhatsApp" target="_blank" rel="noreferrer">◔</a>}
     <ScrollProgress />
   </>;
 }
 
-export default function SiteLayout({ children, showFooter = true, showFloatingWhatsapp = true }) {
-  return <LanguageProvider><SiteFrame showFooter={showFooter} showFloatingWhatsapp={showFloatingWhatsapp}>{children}</SiteFrame></LanguageProvider>;
+export default function SiteLayout({ children, showFooter = true, showFloatingWhatsapp = true, chrome = 'default' }) {
+  return <LanguageProvider><SiteFrame showFooter={showFooter} showFloatingWhatsapp={showFloatingWhatsapp} chrome={chrome}>{children}</SiteFrame></LanguageProvider>;
 }

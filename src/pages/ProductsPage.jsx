@@ -1,5 +1,5 @@
-import PageHero from '../components/common/PageHero';
-import ProductsSection from '../components/sections/ProductsSection';
+import AesPageHero from '../components/common/AesPageHero';
+import ProductCatalog3D, { ProductShowcase3D } from '../components/sections/ProductCatalog3D';
 import HerbalBlendsSection from '../components/sections/HerbalBlendsSection';
 import QuoteForm from '../components/sections/QuoteForm';
 import { useContentLanguage } from '../data/LanguageContext';
@@ -9,17 +9,16 @@ export default function ProductsPage() {
   const language = useContentLanguage();
   const copy = translations[language].productsPage;
 
-  return <div className="products-page" dir={language === 'ar' ? 'rtl' : 'ltr'} lang={language}>
-    <PageHero
-      index="03"
-      eyebrow={copy.heroEyebrow}
+  return <div className="aes-page products-page-aes" dir={language === 'ar' ? 'rtl' : 'ltr'} lang={language}>
+    <AesPageHero
+      variant="statement"
+      label={copy.heroEyebrow}
       title={<>{copy.heroTitleFirst}<br /><span>{copy.heroTitleSecond}</span></>}
       description={copy.heroDescription}
-      image="/assets/products/export.webp"
-      imageAlt={copy.heroImageAlt}
+      aside={<ProductShowcase3D />}
     />
-    <ProductsSection showCatalog />
+    <ProductCatalog3D />
     <HerbalBlendsSection />
-    <QuoteForm />
+    <QuoteForm variant="aes" />
   </div>;
 }
