@@ -1,6 +1,6 @@
 import AesPageHero from '../components/common/AesPageHero';
 import ArrowIcon from '../components/common/ArrowIcon';
-import ProductCatalog3D, { ProductShowcase3D } from '../components/sections/ProductCatalog3D';
+import ProductCatalog3D from '../components/sections/ProductCatalog3D';
 import HerbalBlendsSection from '../components/sections/HerbalBlendsSection';
 import QuoteForm from '../components/sections/QuoteForm';
 import { useContentLanguage } from '../data/LanguageContext';
@@ -18,7 +18,6 @@ export default function ProductsPage() {
       label={copy.heroEyebrow}
       title={<>{copy.heroTitleFirst}<br /><span>{copy.heroTitleSecond}</span></>}
       description={copy.heroDescription}
-      aside={<ProductShowcase3D />}
       actions={<>
         <a className="aes-btn aes-btn--solid" href="#products">{copy.exploreCta}<ArrowIcon /></a>
         <a className="aes-btn aes-btn--outline" href="#quote">{translations[language].header.quote}</a>

@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react';
-import ArrowIcon from '../common/ArrowIcon';
 import { products } from '../../data/siteData';
 import { useContentLanguage } from '../../data/LanguageContext';
 import { translations } from '../../data/translations';
@@ -69,9 +68,6 @@ function ProductCard3D({ product, index, language, copy }) {
       <div className="aes-product3d-info">
         <p className="aes-label">{copy.cardLabel} · <bdi>{pack}</bdi></p>
         <h3 className="aes-h3">{name}</h3>
-        <a className="aes-product3d-link" href="#quote" aria-label={`${copy.order} ${name}`}>
-          {copy.order}<ArrowIcon />
-        </a>
       </div>
       <span className="aes-product3d-glare" aria-hidden="true" />
     </Tilt3D>
@@ -124,20 +120,3 @@ export default function ProductCatalog3D() {
   </section>;
 }
 
-// Hero visual: three packs stacked in depth.
-export function ProductShowcase3D() {
-  const picks = ['mardin-lemon-ginger', 'kenzy-chamomile', 'mardin-green-tea-mint']
-    .map((id) => products.find((product) => product.id === id));
-  return <Tilt3D className="aes-showcase" max={10}>
-    <span className="aes-showcase-floor" aria-hidden="true" />
-    {picks.map((product, index) => <img
-      key={product.id}
-      className={`aes-showcase-pack aes-showcase-pack--${index}`}
-      src={product.image}
-      alt=""
-      aria-hidden="true"
-      decoding="async"
-      draggable="false"
-    />)}
-  </Tilt3D>;
-}

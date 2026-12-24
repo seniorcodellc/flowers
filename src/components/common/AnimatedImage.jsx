@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-export default function AnimatedImage({ src, alt, frameClassName = '', imageClassName = '', loading = 'lazy' }) {
+export default function AnimatedImage({ src, alt, frameClassName = '', imageClassName = '', loading = 'lazy', frameStyle, srcSet, width, height }) {
   const imageRef = useRef(null);
 
   useEffect(() => {
@@ -22,7 +22,7 @@ export default function AnimatedImage({ src, alt, frameClassName = '', imageClas
     return () => observer.disconnect();
   }, []);
 
-  return <div className={`animated-image-frame ${frameClassName}`}>
-    <img ref={imageRef} className={`animated-image ${imageClassName}`} src={src} alt={alt} loading={loading} />
+  return <div className={`animated-image-frame ${frameClassName}`} style={frameStyle}>
+    <img ref={imageRef} className={`animated-image ${imageClassName}`} src={src} srcSet={srcSet} width={width} height={height} alt={alt} loading={loading} decoding="async" draggable="false" />
   </div>;
 }
